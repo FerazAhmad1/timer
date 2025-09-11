@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <style>
+    .containers__btns {
+      padding: 20px;
+      display: flex;
+      gap: 20px;
+    }
+    .reset {
+      display: none;
+    }
+    .pause {
+      display: none;
+    }
+    .continue {
+      display: none;
+    }
+  </style>
+  <body>
+    <h1>Count Down Timer</h1>
+    <div class="container">
+      <h1 class="timer__label--hrs">Hours</h1>
+      <h1 class="timer__label--mins">Minutes</h1>
+      <h1 class="timer__label--sec">Seconds</h1>
+    </div>
+    <div class="timer__inputs">
+      <input type="number" id="hr" placeholder="hr" />
+      <input type="number" id="min" placeholder="min" />
+      <input type="number" id="scnd" placeholder="sec" />
+    </div>
+    <div class="containers__btns">
+      <button class="btn start">start</button>
+      <button class="btn reset">reset</button>
+      <button class="btn pause">pause</button>
+      <button class="btn continue">continue</button>
+    </div>
+  </body>
+  <script>
+    const start = document.querySelector(".start");
+    const reset = document.querySelector(".reset");
+    const pause = document.querySelector(".pause");
+    const conBtn = document.querySelector(".continue");
+    const hrInput = document.querySelector("#hr");
+    const minInput = document.querySelector("#min");
+    const scndInput = document.querySelector("#scnd");
+    let timer;
+    function resetTimer() {
+      start.style.display = "block";
+      reset.style.display = "none";
+      pause.style.display = "none";
+      conBtn.style.display = "none";
+      hrInput.value = "";
+      minInput.value = "";
+      scndInput.value = "";
+      if (timer) {
+        clearInterval(timer);
+      }
+    }
+    function updateTimer(remainingTime) {
+      const hours = Math.floor(remainingTime / (3600 * 1000));
+      const minute = Math.floor((remainingTime % (3600 * 1000)) / (60 * 1000));
+      const sec = Math.floor((remainingTime % (1000 * 60)) / 1000);
+      hrInput.value = hours;
+      minInput.value = minute;
+      scndInput.value = sec;
+    }
+    const startTheTimer = () => {
+      if (timer) {
+        clearInterval(timer);
+      }
+      const hours = hrInput.value;
+      const minutes = minInput.value;
+      const sec = scndInput.value;
+      const endTime = (hours * 3600 + minutes * 60 + sec) * 1000;
+      let remainingTime = endTime;
+
+      timer = setInterval(() => {
+        if (remainingTime <= 0) {
+          clearInterval(timer);
+        }
+
+        updateTimer(remainingTime);
+        remainingTime -= 1000;
+      }, 1000);
+    };
+
+    start.addEventListener("click", (e) => {
+      console.log(scndInput.value, minInput.value, "QQQQQQQ");
+      if (scndInput.value > 60) {
+        return alert("Second Can not greater Than 60");
+      }
+
+      if (minInput.value > 60) {
+        return alert("Minute can not be greater than 60");
+      }
+
+      if (hrInput.value > 24) {
+        return alert("Hour  can not be greater than 60");
+      }
+      startTheTimer();
+
+      start.style.display = "none";
+      reset.style.display = "block";
+      pause.style.display = "block";
+    });
+
+    reset.addEventListener("click", (e) => {
+      start.style.display = "block";
+      reset.style.display = "none";
+      pause.style.display = "none";
+      resetTimer();
+    });
+    pause.addEventListener("click", (e) => {
+      if (timer) {
+        clearInterval(timer);
+      }
+      conBtn.style.display = "block";
+      pause.style.display = "none";
+    });
+    conBtn.addEventListener("click", (e) => {
+      startTheTimer();
+      conBtn.style.display = "none";
+      pause.style.display = "block";
+    });
+  </script>
+</html>
